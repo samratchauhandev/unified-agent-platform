@@ -1,0 +1,45 @@
+{
+  "name": "unified-agent-platform",
+  "version": "1.0.0",
+  "description": "Enterprise AI agent platform for finance & support operations",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "NODE_ENV=development node src/server.js",
+    "dev:all": "./start-all.sh",
+    "observability": "./start-observability.sh",
+    "observability:up": "docker-compose up -d",
+    "observability:down": "docker-compose down",
+    "observability:logs": "docker-compose logs -f",
+    "observability:status": "docker-compose ps",
+    "test": "echo 'Tests can be run with jest (npm install -g jest)'",
+    "lint": "echo 'Linting not configured'",
+    "type-check": "echo 'Type checking not configured'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/auto-instrumentations-node": "^0.79.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.221.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.221.0",
+    "@opentelemetry/instrumentation-express": "^0.69.0",
+    "@opentelemetry/instrumentation-fs": "^0.40.0",
+    "@opentelemetry/instrumentation-http": "^0.221.0",
+    "@opentelemetry/resources": "^2.10.0",
+    "@opentelemetry/sdk-metrics": "^2.10.0",
+    "@opentelemetry/sdk-node": "^0.221.0",
+    "@opentelemetry/sdk-trace-node": "^2.10.0",
+    "@opentelemetry/semantic-conventions": "^1.43.0",
+    "axios": "^1.7.2",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "jsonwebtoken": "^9.0.3",
+    "jszip": "^3.10.1",
+    "uuid": "^9.0.1",
+    "winston": "^3.19.0"
+  }
+}

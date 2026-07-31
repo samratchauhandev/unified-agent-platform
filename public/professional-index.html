@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Agent Platform - Professional Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --danger: #dc2626;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .landing-container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .nav-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-section {
+            padding: 80px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-register {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .features-section {
+            padding: 80px 40px;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 900;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: #f9fafb;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-color: #667eea;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .capabilities-section {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .capabilities-section .section-title {
+            color: white;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .capability-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .capability-item h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .capability-item p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .user-vs-admin {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .role-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid #e5e7eb;
+        }
+
+        .role-card h3 {
+            font-size: 24px;
+            color: #1f2937;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .role-card ul {
+            list-style: none;
+        }
+
+        .role-card li {
+            padding: 10px 0;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .role-card li:before {
+            content: "✓";
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .user-vs-admin {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-large {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <div class="nav-bar">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                Unified Agent Platform
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#capabilities">Capabilities</a>
+                <a class="btn-primary" href="/auth">Login</a>
+            </div>
+        </div>
+
+        <div class="hero-section">
+            <h1>🤖 Unified Agent Platform</h1>
+            <p>Professional AI-powered platform with RAG, intelligent chat, real-time monitoring, and comprehensive admin controls.</p>
+            <div class="cta-buttons">
+                <a href="/auth" class="btn-large btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="/auth?mode=register" class="btn-large btn-register">
+                    <i class="fas fa-user-plus"></i> Register
+                </a>
+            </div>
+        </div>
+
+        <div class="features-section" id="features">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Intelligent Chat</h3>
+                    <p>Real-time AI-powered chat with context awareness and multi-turn conversations</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <h3>RAG System</h3>
+                    <p>Upload and manage documents for retrieval-augmented generation capabilities</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Secure Auth</h3>
+                    <p>Enterprise-grade JWT authentication with role-based access control</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Admin Monitoring</h3>
+                    <p>Real-time system monitoring with K8s, JMeter, LangChain, and LangGraph stats</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Document Management</h3>
+                    <p>Organize, search, and manage your knowledge base efficiently</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Performance Tracking</h3>
+                    <p>Monitor system performance and resource utilization in real-time</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="capabilities-section" id="capabilities">
+            <h2 class="section-title">System Capabilities</h2>
+
+            <div class="capabilities-grid">
+                <div class="capability-item">
+                    <h4>☸️ Kubernetes Monitoring</h4>
+                    <p>Real-time cluster status, node health, pod deployment tracking</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>⚡ JMeter Integration</h4>
+                    <p>Performance testing results and load test metrics</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>🔗 LangChain Tracking</h4>
+                    <p>Monitor chains, memory pools, and invocation statistics</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>📈 LangGraph Monitoring</h4>
+                    <p>Workflow execution stats and performance metrics</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>💾 RAG Documents</h4>
+                    <p>Upload, organize, and index documents for AI retrieval</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>🔐 Session Management</h4>
+                    <p>Secure token handling and session control</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>📊 Audit Logs</h4>
+                    <p>Complete activity tracking for compliance and debugging</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>💬 Chat History</h4>
+                    <p>Persistent conversation storage and retrieval</p>
+                </div>
+            </div>
+
+            <div class="user-vs-admin">
+                <div class="role-card">
+                    <h3><i class="fas fa-user"></i> User Features</h3>
+                    <ul>
+                        <li>Chat with AI Agent</li>
+                        <li>Upload Documents (RAG)</li>
+                        <li>Search Knowledge Base</li>
+                        <li>View Chat History</li>
+                        <li>Manage Profile</li>
+                        <li>Download Reports</li>
+                        <li>Real-time Responses</li>
+                    </ul>
+                </div>
+
+                <div class="role-card">
+                    <h3><i class="fas fa-shield-alt"></i> Admin Features</h3>
+                    <ul>
+                        <li>All User Features</li>
+                        <li>K8s Monitoring</li>
+                        <li>JMeter Reports</li>
+                        <li>LangChain Stats</li>
+                        <li>LangGraph Workflows</li>
+                        <li>System Health</li>
+                        <li>Audit Logs</li>
+                        <li>User Management</li>
+                        <li>System Configuration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Unified Agent Platform. All rights reserved. | Enterprise-Grade AI Solution</p>
+        </div>
+    </div>
+</body>
+</html>

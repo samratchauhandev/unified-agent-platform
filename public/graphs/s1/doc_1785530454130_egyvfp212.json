@@ -1,0 +1,30 @@
+{
+  "nodes": [
+    {
+      "id": "node_0",
+      "label": "This",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    }
+  ],
+  "edges": [],
+  "communities": [
+    {
+      "id": 0,
+      "nodes": [
+        "node_0"
+      ],
+      "size": 1
+    }
+  ],
+  "metadata": {
+    "fileName": "sample.txt",
+    "generatedAt": "2026-07-31T20:40:54.131Z",
+    "totalNodes": 1,
+    "totalEdges": 0,
+    "totalCommunities": 1
+  }
+}

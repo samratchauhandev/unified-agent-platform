@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Agent Platform - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .status-badge {
+            background: #10b981;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #1e3c72;
+            background: #f0f4f8;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            font-size: 14px;
+            color: #64748b;
+            margin: 8px 0;
+        }
+
+        .upload-area .highlight {
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        /* Document List */
+        .doc-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .doc-item:last-child {
+            border-bottom: none;
+        }
+
+        .doc-name {
+            color: #1e3c72;
+            font-weight: 500;
+        }
+
+        .doc-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .doc-delete:hover {
+            background: #dc2626;
+        }
+
+        /* Chat Area */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .message {
+            margin-bottom: 16px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message-content {
+            display: inline-block;
+            padding: 12px 16px;
+            border-radius: 8px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background: #1e3c72;
+            color: white;
+        }
+
+        .message.assistant .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Input Area */
+        .input-area {
+            display: flex;
+            gap: 12px;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+        }
+
+        .send-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e3c72;
+            margin: 10px 0;
+        }
+
+        .stat-card .stat-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 0;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #1e3c72;
+            border-bottom-color: #1e3c72;
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #e2e8f0;
+            border-top-color: #1e3c72;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .message-content {
+                max-width: 100%;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🛡️</div>
+                <div>
+                    <h1>Insurance Agent Platform</h1>
+                    <p style="font-size: 12px; color: #64748b;">Unified Multi-Agent System</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                System Online
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <div class="stat-label">Documents</div>
+                <div class="stat-number" id="doc-count">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <div class="stat-label">Messages</div>
+                <div class="stat-number" id="msg-count">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-label">Claims</div>
+                <div class="stat-number" id="claim-count">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🤖</div>
+                <div class="stat-label">Agent Status</div>
+                <div class="stat-number" style="font-size: 18px; margin: 15px 0;">Active</div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Upload Section -->
+                <div class="card">
+                    <h3>📤 Upload Documents</h3>
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon">📎</div>
+                        <p>Drag and drop your documents here</p>
+                        <p>or <span class="highlight">click to browse</span></p>
+                    </div>
+                    <input type="file" id="file-input" style="display: none;" multiple accept=".pdf,.txt,.md">
+                </div>
+
+                <!-- Documents List -->
+                <div class="card">
+                    <h3>📋 Recent Documents</h3>
+                    <div id="doc-list">
+                        <div class="empty-state">
+                            <p>No documents uploaded yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h3>⚡ Quick Actions</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button style="width: 100%; padding: 10px; background: #1e3c72; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;" onclick="submitClaim()">Submit Claim</button>
+                        <button style="width: 100%; padding: 10px; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;" onclick="searchDocuments()">Search Docs</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div class="card" style="display: flex; flex-direction: column; height: auto;">
+                <h3>💬 Insurance AI Chat</h3>
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('chat')">Chat</button>
+                    <button class="tab" onclick="switchTab('claims')">Claims</button>
+                    <button class="tab" onclick="switchTab('policies')">Policies</button>
+                </div>
+
+                <!-- Chat Tab -->
+                <div id="chat-tab" class="chat-container" style="display: flex;">
+                    <div class="messages-area" id="messages-area">
+                        <div style="text-align: center; color: #64748b; padding: 40px 20px;">
+                            <div style="font-size: 40px; margin-bottom: 10px;">👋</div>
+                            <p>Welcome to Insurance AI Assistant</p>
+                            <p style="font-size: 12px; margin-top: 10px;">Ask me about policies, claims, or payments</p>
+                        </div>
+                    </div>
+                    <div class="input-area">
+                        <input type="text" id="message-input" class="message-input" placeholder="Ask anything about insurance..." />
+                        <button class="send-btn" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+
+                <!-- Claims Tab -->
+                <div id="claims-tab" style="display: none; padding: 20px; min-height: 300px;">
+                    <h4>Recent Claims</h4>
+                    <div id="claims-list" style="margin-top: 15px;">
+                        <p style="color: #64748b; text-align: center;">No claims submitted yet</p>
+                    </div>
+                </div>
+
+                <!-- Policies Tab -->
+                <div id="policies-tab" style="display: none; padding: 20px; min-height: 300px;">
+                    <h4>Available Policies</h4>
+                    <div style="margin-top: 15px;">
+                        <div style="padding: 12px; background: #f0f4f8; border-radius: 6px; margin-bottom: 10px;">
+                            <strong>Medical Insurance</strong>
+                            <p style="font-size: 12px; color: #64748b; margin-top: 5px;">Up to $100,000 coverage</p>
+                        </div>
+                        <div style="padding: 12px; background: #f0f4f8; border-radius: 6px; margin-bottom: 10px;">
+                            <strong>Auto Insurance</strong>
+                            <p style="font-size: 12px; color: #64748b; margin-top: 5px;">Collision and liability</p>
+                        </div>
+                        <div style="padding: 12px; background: #f0f4f8; border-radius: 6px;">
+                            <strong>Property Insurance</strong>
+                            <p style="font-size: 12px; color: #64748b; margin-top: 5px;">Home and content protection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SESSION_ID = localStorage.getItem('insurance-session-id') || `session-${Date.now()}`;
+        const USER_ID = `user-${Math.random().toString(36).substr(2, 9)}`;
+
+        if (!localStorage.getItem('insurance-session-id')) {
+            localStorage.setItem('insurance-session-id', SESSION_ID);
+        }
+        let messageCount = 0;
+        let documentCount = 0;
+        let claimCount = 0;
+
+        // Upload handler
+        document.getElementById('upload-area').addEventListener('click', () => {
+            document.getElementById('file-input').click();
+        });
+
+        document.getElementById('upload-area').addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.target.style.background = '#f0f4f8';
+        });
+
+        document.getElementById('upload-area').addEventListener('dragleave', (e) => {
+            e.target.style.background = '';
+        });
+
+        document.getElementById('upload-area').addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.target.style.background = '';
+            const files = e.dataTransfer.files;
+            uploadFiles(files);
+        });
+
+        document.getElementById('file-input').addEventListener('change', (e) => {
+            uploadFiles(e.target.files);
+        });
+
+        function inferFileType(fileName) {
+            const extension = (fileName.split('.').pop() || '').toLowerCase();
+            const typeMap = {
+                pdf: 'application/pdf',
+                doc: 'application/msword',
+                docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                txt: 'text/plain',
+                md: 'text/markdown',
+                html: 'text/html',
+                json: 'application/json',
+                xml: 'application/xml',
+                csv: 'text/csv'
+            };
+            return typeMap[extension] || 'application/octet-stream';
+        }
+
+        async function uploadFiles(files) {
+            for (let file of files) {
+                try {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const bytes = new Uint8Array(arrayBuffer);
+                    const extension = (file.name.split('.').pop() || '').toLowerCase();
+                    const textExtensions = ['txt', 'md', 'markdown', 'json', 'xml', 'csv', 'html', 'htm', 'js', 'ts', 'css', 'yaml', 'yml'];
+                    const isText = file.type.startsWith('text/') || textExtensions.includes(extension);
+                    let content = '';
+
+                    if (isText) {
+                        content = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+                    } else {
+                        let binary = '';
+                        bytes.forEach(byte => {
+                            binary += String.fromCharCode(byte);
+                        });
+                        content = btoa(binary);
+                    }
+
+                    const response = await fetch('/document/upload', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            content,
+                            fileName: file.name,
+                            fileType: file.type || inferFileType(file.name),
+                            sessionId: SESSION_ID,
+                            userId: USER_ID,
+                            metadata: {source: file.name}
+                        }),
+                        headers: {'Content-Type': 'application/json'}
+                    });
+                    const data = await response.json();
+                    if (data.success) {
+                        documentCount++;
+                        addDocumentToList(file.name, data.documentId);
+                        updateStats();
+                    }
+                } catch (error) {
+                    console.error('Upload failed:', error);
+                }
+            }
+        }
+
+        function addDocumentToList(name, id) {
+            const docList = document.getElementById('doc-list');
+            if (docList.querySelector('.empty-state')) {
+                docList.innerHTML = '';
+            }
+            const docItem = document.createElement('div');
+            docItem.className = 'doc-item';
+            docItem.innerHTML = `
+                <span class="doc-name">${name.substring(0, 30)}</span>
+                <button class="doc-delete" onclick="deleteDoc('${id}')">Delete</button>
+            `;
+            docList.appendChild(docItem);
+        }
+
+        function deleteDoc(id) {
+            documentCount--;
+            updateStats();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            messageCount++;
+            updateStats();
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        message,
+                        sessionId: SESSION_ID,
+                        userId: USER_ID
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    const assistantMessage = data.response?.response || 'No response';
+                    addMessage(assistantMessage, 'assistant');
+                    messageCount++;
+                }
+            } catch (error) {
+                addMessage('Error: Unable to process your message', 'assistant');
+            }
+            updateStats();
+        }
+
+        function addMessage(text, sender) {
+            const area = document.getElementById('messages-area');
+            // Remove welcome message
+            if (area.querySelector('p:contains("Welcome")')) {
+                area.innerHTML = '';
+            }
+            const msg = document.createElement('div');
+            msg.className = `message ${sender}`;
+            msg.innerHTML = `<div class="message-content">${escapeHtml(text)}</div>`;
+            area.appendChild(msg);
+            area.scrollTop = area.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        async function submitClaim() {
+            try {
+                const response = await fetch('/claim/submit', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        claimData: {
+                            claimType: 'medical',
+                            claimAmount: 5000,
+                            description: 'Sample claim'
+                        }
+                    })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    claimCount++;
+                    addClaim(data.claimId);
+                    updateStats();
+                    alert('Claim submitted: ' + data.claimId);
+                }
+            } catch (error) {
+                alert('Claim submission failed');
+            }
+        }
+
+        function addClaim(id) {
+            const list = document.getElementById('claims-list');
+            list.innerHTML = `<div style="padding: 10px; background: #f0f4f8; border-radius: 6px;"><strong>Claim ID:</strong> ${id}</div>` + list.innerHTML;
+        }
+
+        function searchDocuments() {
+            addMessage('Searching your documents...', 'assistant');
+        }
+
+        function switchTab(tab) {
+            // Hide all tabs
+            document.getElementById('chat-tab').style.display = 'none';
+            document.getElementById('claims-tab').style.display = 'none';
+            document.getElementById('policies-tab').style.display = 'none';
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tab + '-tab').style.display = 'block' === 'flex' ? 'flex' : 'block';
+            if (tab === 'chat') {
+                document.getElementById(tab + '-tab').style.display = 'flex';
+            }
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        function updateStats() {
+            document.getElementById('doc-count').textContent = documentCount;
+            document.getElementById('msg-count').textContent = messageCount;
+            document.getElementById('claim-count').textContent = claimCount;
+        }
+
+        // Enter to send
+        document.getElementById('message-input')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Initial greeting
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                addMessage('Hello! I\'m your Insurance AI Assistant. How can I help you today?', 'assistant');
+            }, 500);
+        });
+    </script>
+</body>
+</html>

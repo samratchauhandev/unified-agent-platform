@@ -1,0 +1,1121 @@
+{
+  "nodes": [
+    {
+      "id": "node_36",
+      "label": "Hu",
+      "type": "concept",
+      "frequency": 4,
+      "color": "#FFA07A",
+      "size": 45,
+      "community": 0
+    },
+    {
+      "id": "node_13",
+      "label": "Wj",
+      "type": "concept",
+      "frequency": 3,
+      "color": "#FFA07A",
+      "size": 40,
+      "community": 0
+    },
+    {
+      "id": "node_5",
+      "label": "Tb",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_18",
+      "label": "Bw",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_23",
+      "label": "Po",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_28",
+      "label": "Zcy",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_29",
+      "label": "Db",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_35",
+      "label": "Hn",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_41",
+      "label": "Ys",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_52",
+      "label": "Ep",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_55",
+      "label": "Mb",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_72",
+      "label": "Zwm",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_76",
+      "label": "Py",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_77",
+      "label": "Gs",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_87",
+      "label": "Oa",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_90",
+      "label": "Wx",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_93",
+      "label": "Cp",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_98",
+      "label": "Dj",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_117",
+      "label": "Id",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_122",
+      "label": "Lh",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_137",
+      "label": "Cw",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_184",
+      "label": "Hyf",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_192",
+      "label": "Rmi",
+      "type": "concept",
+      "frequency": 2,
+      "color": "#FFA07A",
+      "size": 35,
+      "community": 0
+    },
+    {
+      "id": "node_0",
+      "label": "Mra",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_1",
+      "label": "Eu",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_2",
+      "label": "Nw",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_3",
+      "label": "Hke",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_4",
+      "label": "Pdg",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_6",
+      "label": "Yg",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_7",
+      "label": "Pyq",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_8",
+      "label": "Rb",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_9",
+      "label": "Xl",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_10",
+      "label": "Rl",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_11",
+      "label": "Vpjl",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_12",
+      "label": "Uzqq",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_14",
+      "label": "Zr",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_15",
+      "label": "Kds",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_16",
+      "label": "Hgut",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_17",
+      "label": "Gydf",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_19",
+      "label": "Xt",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_20",
+      "label": "Xg",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_21",
+      "label": "Nf",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_22",
+      "label": "Tao",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_24",
+      "label": "Lc",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_25",
+      "label": "Xf",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_26",
+      "label": "Aqxu",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_27",
+      "label": "Kn",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_30",
+      "label": "Opz",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_31",
+      "label": "Nd",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    },
+    {
+      "id": "node_32",
+      "label": "Pnd",
+      "type": "concept",
+      "frequency": 1,
+      "color": "#FFA07A",
+      "size": 30,
+      "community": 0
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_0",
+      "from": "node_36",
+      "to": "node_13",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_1",
+      "from": "node_36",
+      "to": "node_5",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_2",
+      "from": "node_36",
+      "to": "node_18",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_3",
+      "from": "node_36",
+      "to": "node_23",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_4",
+      "from": "node_36",
+      "to": "node_28",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_5",
+      "from": "node_36",
+      "to": "node_29",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_6",
+      "from": "node_36",
+      "to": "node_35",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_7",
+      "from": "node_36",
+      "to": "node_41",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_8",
+      "from": "node_36",
+      "to": "node_52",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_9",
+      "from": "node_36",
+      "to": "node_55",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_10",
+      "from": "node_36",
+      "to": "node_72",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_11",
+      "from": "node_36",
+      "to": "node_76",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_12",
+      "from": "node_36",
+      "to": "node_77",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_13",
+      "from": "node_36",
+      "to": "node_87",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_14",
+      "from": "node_36",
+      "to": "node_90",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_15",
+      "from": "node_36",
+      "to": "node_93",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_16",
+      "from": "node_36",
+      "to": "node_98",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_17",
+      "from": "node_36",
+      "to": "node_117",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_18",
+      "from": "node_36",
+      "to": "node_122",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_19",
+      "from": "node_36",
+      "to": "node_137",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_20",
+      "from": "node_36",
+      "to": "node_184",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_21",
+      "from": "node_36",
+      "to": "node_192",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_22",
+      "from": "node_36",
+      "to": "node_0",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_23",
+      "from": "node_36",
+      "to": "node_1",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_24",
+      "from": "node_36",
+      "to": "node_2",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_25",
+      "from": "node_36",
+      "to": "node_3",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_26",
+      "from": "node_36",
+      "to": "node_4",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_27",
+      "from": "node_36",
+      "to": "node_6",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_28",
+      "from": "node_36",
+      "to": "node_7",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_29",
+      "from": "node_36",
+      "to": "node_8",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_30",
+      "from": "node_36",
+      "to": "node_9",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_31",
+      "from": "node_36",
+      "to": "node_10",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_32",
+      "from": "node_36",
+      "to": "node_11",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_33",
+      "from": "node_36",
+      "to": "node_12",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_34",
+      "from": "node_36",
+      "to": "node_14",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_35",
+      "from": "node_36",
+      "to": "node_15",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_36",
+      "from": "node_36",
+      "to": "node_16",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_37",
+      "from": "node_36",
+      "to": "node_17",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_38",
+      "from": "node_36",
+      "to": "node_19",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_39",
+      "from": "node_36",
+      "to": "node_20",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_40",
+      "from": "node_36",
+      "to": "node_21",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_41",
+      "from": "node_36",
+      "to": "node_22",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_42",
+      "from": "node_36",
+      "to": "node_24",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_43",
+      "from": "node_36",
+      "to": "node_25",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_44",
+      "from": "node_36",
+      "to": "node_26",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_45",
+      "from": "node_36",
+      "to": "node_27",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_46",
+      "from": "node_36",
+      "to": "node_30",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_47",
+      "from": "node_36",
+      "to": "node_31",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_48",
+      "from": "node_36",
+      "to": "node_32",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_49",
+      "from": "node_13",
+      "to": "node_5",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_50",
+      "from": "node_13",
+      "to": "node_18",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_51",
+      "from": "node_13",
+      "to": "node_23",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_52",
+      "from": "node_13",
+      "to": "node_28",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_53",
+      "from": "node_13",
+      "to": "node_29",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_54",
+      "from": "node_13",
+      "to": "node_35",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_55",
+      "from": "node_13",
+      "to": "node_41",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_56",
+      "from": "node_13",
+      "to": "node_52",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_57",
+      "from": "node_13",
+      "to": "node_55",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_58",
+      "from": "node_13",
+      "to": "node_72",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_59",
+      "from": "node_13",
+      "to": "node_76",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_60",
+      "from": "node_13",
+      "to": "node_77",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_61",
+      "from": "node_13",
+      "to": "node_87",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_62",
+      "from": "node_13",
+      "to": "node_90",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_63",
+      "from": "node_13",
+      "to": "node_93",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_64",
+      "from": "node_13",
+      "to": "node_98",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_65",
+      "from": "node_13",
+      "to": "node_117",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_66",
+      "from": "node_13",
+      "to": "node_122",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_67",
+      "from": "node_13",
+      "to": "node_137",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_68",
+      "from": "node_13",
+      "to": "node_184",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_69",
+      "from": "node_13",
+      "to": "node_192",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_70",
+      "from": "node_13",
+      "to": "node_0",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_71",
+      "from": "node_13",
+      "to": "node_1",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_72",
+      "from": "node_13",
+      "to": "node_2",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_73",
+      "from": "node_13",
+      "to": "node_3",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_74",
+      "from": "node_13",
+      "to": "node_4",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_75",
+      "from": "node_13",
+      "to": "node_6",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_76",
+      "from": "node_13",
+      "to": "node_7",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_77",
+      "from": "node_13",
+      "to": "node_8",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_78",
+      "from": "node_13",
+      "to": "node_9",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_79",
+      "from": "node_13",
+      "to": "node_10",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_80",
+      "from": "node_13",
+      "to": "node_11",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_81",
+      "from": "node_13",
+      "to": "node_12",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_82",
+      "from": "node_13",
+      "to": "node_14",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_83",
+      "from": "node_13",
+      "to": "node_15",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_84",
+      "from": "node_13",
+      "to": "node_16",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_85",
+      "from": "node_13",
+      "to": "node_17",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_86",
+      "from": "node_13",
+      "to": "node_19",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_87",
+      "from": "node_13",
+      "to": "node_20",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_88",
+      "from": "node_13",
+      "to": "node_21",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_89",
+      "from": "node_13",
+      "to": "node_22",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_90",
+      "from": "node_13",
+      "to": "node_24",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_91",
+      "from": "node_13",
+      "to": "node_25",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_92",
+      "from": "node_13",
+      "to": "node_26",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_93",
+      "from": "node_13",
+      "to": "node_27",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_94",
+      "from": "node_13",
+      "to": "node_30",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_95",
+      "from": "node_13",
+      "to": "node_31",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_96",
+      "from": "node_13",
+      "to": "node_32",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_97",
+      "from": "node_5",
+      "to": "node_18",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_98",
+      "from": "node_5",
+      "to": "node_23",
+      "label": "cooccurs"
+    },
+    {
+      "id": "edge_99",
+      "from": "node_5",
+      "to": "node_28",
+      "label": "cooccurs"
+    }
+  ],
+  "communities": [
+    {
+      "id": 0,
+      "nodes": [
+        "node_36",
+        "node_13",
+        "node_5",
+        "node_18",
+        "node_23",
+        "node_28",
+        "node_29",
+        "node_35",
+        "node_41",
+        "node_52",
+        "node_55",
+        "node_72",
+        "node_76",
+        "node_77",
+        "node_87",
+        "node_90",
+        "node_93",
+        "node_98",
+        "node_117",
+        "node_122",
+        "node_137",
+        "node_184",
+        "node_192",
+        "node_0",
+        "node_1",
+        "node_2",
+        "node_3",
+        "node_4",
+        "node_6",
+        "node_7",
+        "node_8",
+        "node_9",
+        "node_10",
+        "node_11",
+        "node_12",
+        "node_14",
+        "node_15",
+        "node_16",
+        "node_17",
+        "node_19",
+        "node_20",
+        "node_21",
+        "node_22",
+        "node_24",
+        "node_25",
+        "node_26",
+        "node_27",
+        "node_30",
+        "node_31",
+        "node_32"
+      ],
+      "size": 50
+    }
+  ],
+  "metadata": {
+    "fileName": "Samrat_Chauhan_Professional_ATS.docx",
+    "generatedAt": "2026-07-31T20:51:23.811Z",
+    "totalNodes": 50,
+    "totalEdges": 100,
+    "totalCommunities": 1
+  }
+}

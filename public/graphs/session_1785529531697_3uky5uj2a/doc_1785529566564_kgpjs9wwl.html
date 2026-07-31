@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Knowledge Graph - Samrat_Chauhan_ATS.docx</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        #network {
+            flex: 1;
+            background: white;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: white;
+            border-left: 1px solid #e5e7eb;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar h2 {
+            color: #1f2937;
+            font-size: 18px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 10px;
+        }
+
+        .stat {
+            background: #f0f4f8;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            color: #2563eb;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .info-panel {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .info-panel h3 {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .entity-list {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .entity-item {
+            padding: 8px;
+            margin: 4px 0;
+            background: #f9fafb;
+            border-left: 3px solid #2563eb;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .entity-item:hover {
+            background: #f0f4f8;
+            padding-left: 12px;
+        }
+
+        .entity-type {
+            font-size: 10px;
+            color: #9ca3af;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="network"></div>
+        <div class="sidebar">
+            <div class="header">
+                <h1>📊 Knowledge Graph</h1>
+                <p>Samrat_Chauhan_ATS.docx</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Entities Found</div>
+                <div class="stat-value">50</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Relationships</div>
+                <div class="stat-value">100</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Communities</div>
+                <div class="stat-value">17</div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FF6B6B;"></div>
+                    <span>Person</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4ECDC4;"></div>
+                    <span>Organization</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #45B7D1;"></div>
+                    <span>Technical</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FFA07A;"></div>
+                    <span>Concept</span>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h3>Top Entities</h3>
+                <div class="entity-list">
+                    
+                        <div class="entity-item">
+                            <div>Ns</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Dk</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Ny</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Tt</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Xt</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Yr</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Lc</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Pl</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Bs</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Ay</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        const nodesData = [{"id":"node_24","label":"Ns","type":"general","frequency":4,"color":"#B4A7D6","size":45,"community":0},{"id":"node_51","label":"Dk","type":"general","frequency":4,"color":"#B4A7D6","size":45,"community":0},{"id":"node_162","label":"Ny","type":"general","frequency":4,"color":"#B4A7D6","size":45,"community":1},{"id":"node_185","label":"Tt","type":"general","frequency":4,"color":"#B4A7D6","size":45,"community":0},{"id":"node_59","label":"Xt","type":"general","frequency":3,"color":"#B4A7D6","size":40,"community":0},{"id":"node_60","label":"Yr","type":"general","frequency":3,"color":"#B4A7D6","size":40,"community":0},{"id":"node_64","label":"Lc","type":"general","frequency":3,"color":"#B4A7D6","size":40,"community":0},{"id":"node_85","label":"Pl","type":"general","frequency":3,"color":"#B4A7D6","size":40,"community":0},{"id":"node_147","label":"Bs","type":"general","frequency":3,"color":"#B4A7D6","size":40,"community":0},{"id":"node_163","label":"Ay","type":"general","frequency":3,"color":"#B4A7D6","size":40,"community":2},{"id":"node_193","label":"Xd","type":"general","frequency":3,"color":"#B4A7D6","size":40,"community":3},{"id":"node_0","label":"Content","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_1","label":"Pv","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_2","label":"Mm","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_5","label":"Wu","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_6","label":"Nd","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_8","label":"Ph","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_9","label":"Wz","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_10","label":"Si","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_15","label":"Np","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_16","label":"Fp","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_19","label":"Yd","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_31","label":"Fo","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_35","label":"Nr","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_41","label":"Na","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_61","label":"Ib","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_70","label":"Qg","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_72","label":"Ex","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_77","label":"Cf","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_81","label":"Uu","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":4},{"id":"node_82","label":"Nu","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":5},{"id":"node_84","label":"Cx","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":6},{"id":"node_99","label":"Zg","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":7},{"id":"node_100","label":"Hf","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":8},{"id":"node_105","label":"Ui","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":9},{"id":"node_112","label":"Dz","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_117","label":"Ut","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":10},{"id":"node_127","label":"Nv","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_131","label":"Kx","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_138","label":"Yz","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":11},{"id":"node_139","label":"Ym","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":12},{"id":"node_144","label":"Ki","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":13},{"id":"node_150","label":"Or","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_151","label":"Jl","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":14},{"id":"node_153","label":"Mx","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_154","label":"Of","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_164","label":"Fq","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_177","label":"Zb","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":0},{"id":"node_186","label":"Nsw","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":15},{"id":"node_218","label":"Hn","type":"general","frequency":2,"color":"#B4A7D6","size":35,"community":16}];
+        const edgesData = [{"id":"edge_0","from":"node_24","to":"node_51","label":"cooccurs"},{"id":"edge_1","from":"node_24","to":"node_185","label":"cooccurs"},{"id":"edge_2","from":"node_24","to":"node_59","label":"cooccurs"},{"id":"edge_3","from":"node_24","to":"node_60","label":"cooccurs"},{"id":"edge_4","from":"node_24","to":"node_64","label":"cooccurs"},{"id":"edge_5","from":"node_24","to":"node_85","label":"cooccurs"},{"id":"edge_6","from":"node_24","to":"node_147","label":"cooccurs"},{"id":"edge_7","from":"node_24","to":"node_0","label":"cooccurs"},{"id":"edge_8","from":"node_24","to":"node_1","label":"cooccurs"},{"id":"edge_9","from":"node_24","to":"node_2","label":"cooccurs"},{"id":"edge_10","from":"node_24","to":"node_5","label":"cooccurs"},{"id":"edge_11","from":"node_24","to":"node_6","label":"cooccurs"},{"id":"edge_12","from":"node_24","to":"node_8","label":"cooccurs"},{"id":"edge_13","from":"node_24","to":"node_9","label":"cooccurs"},{"id":"edge_14","from":"node_24","to":"node_10","label":"cooccurs"},{"id":"edge_15","from":"node_24","to":"node_15","label":"cooccurs"},{"id":"edge_16","from":"node_24","to":"node_16","label":"cooccurs"},{"id":"edge_17","from":"node_24","to":"node_19","label":"cooccurs"},{"id":"edge_18","from":"node_24","to":"node_31","label":"cooccurs"},{"id":"edge_19","from":"node_24","to":"node_35","label":"cooccurs"},{"id":"edge_20","from":"node_24","to":"node_41","label":"cooccurs"},{"id":"edge_21","from":"node_24","to":"node_61","label":"cooccurs"},{"id":"edge_22","from":"node_24","to":"node_70","label":"cooccurs"},{"id":"edge_23","from":"node_24","to":"node_72","label":"cooccurs"},{"id":"edge_24","from":"node_24","to":"node_77","label":"cooccurs"},{"id":"edge_25","from":"node_24","to":"node_112","label":"cooccurs"},{"id":"edge_26","from":"node_24","to":"node_127","label":"cooccurs"},{"id":"edge_27","from":"node_24","to":"node_131","label":"cooccurs"},{"id":"edge_28","from":"node_24","to":"node_150","label":"cooccurs"},{"id":"edge_29","from":"node_24","to":"node_153","label":"cooccurs"},{"id":"edge_30","from":"node_24","to":"node_154","label":"cooccurs"},{"id":"edge_31","from":"node_24","to":"node_164","label":"cooccurs"},{"id":"edge_32","from":"node_24","to":"node_177","label":"cooccurs"},{"id":"edge_33","from":"node_51","to":"node_185","label":"cooccurs"},{"id":"edge_34","from":"node_51","to":"node_59","label":"cooccurs"},{"id":"edge_35","from":"node_51","to":"node_60","label":"cooccurs"},{"id":"edge_36","from":"node_51","to":"node_64","label":"cooccurs"},{"id":"edge_37","from":"node_51","to":"node_85","label":"cooccurs"},{"id":"edge_38","from":"node_51","to":"node_147","label":"cooccurs"},{"id":"edge_39","from":"node_51","to":"node_0","label":"cooccurs"},{"id":"edge_40","from":"node_51","to":"node_1","label":"cooccurs"},{"id":"edge_41","from":"node_51","to":"node_2","label":"cooccurs"},{"id":"edge_42","from":"node_51","to":"node_5","label":"cooccurs"},{"id":"edge_43","from":"node_51","to":"node_6","label":"cooccurs"},{"id":"edge_44","from":"node_51","to":"node_8","label":"cooccurs"},{"id":"edge_45","from":"node_51","to":"node_9","label":"cooccurs"},{"id":"edge_46","from":"node_51","to":"node_10","label":"cooccurs"},{"id":"edge_47","from":"node_51","to":"node_15","label":"cooccurs"},{"id":"edge_48","from":"node_51","to":"node_16","label":"cooccurs"},{"id":"edge_49","from":"node_51","to":"node_19","label":"cooccurs"},{"id":"edge_50","from":"node_51","to":"node_31","label":"cooccurs"},{"id":"edge_51","from":"node_51","to":"node_35","label":"cooccurs"},{"id":"edge_52","from":"node_51","to":"node_41","label":"cooccurs"},{"id":"edge_53","from":"node_51","to":"node_61","label":"cooccurs"},{"id":"edge_54","from":"node_51","to":"node_70","label":"cooccurs"},{"id":"edge_55","from":"node_51","to":"node_72","label":"cooccurs"},{"id":"edge_56","from":"node_51","to":"node_77","label":"cooccurs"},{"id":"edge_57","from":"node_51","to":"node_112","label":"cooccurs"},{"id":"edge_58","from":"node_51","to":"node_127","label":"cooccurs"},{"id":"edge_59","from":"node_51","to":"node_131","label":"cooccurs"},{"id":"edge_60","from":"node_51","to":"node_150","label":"cooccurs"},{"id":"edge_61","from":"node_51","to":"node_153","label":"cooccurs"},{"id":"edge_62","from":"node_51","to":"node_154","label":"cooccurs"},{"id":"edge_63","from":"node_51","to":"node_164","label":"cooccurs"},{"id":"edge_64","from":"node_51","to":"node_177","label":"cooccurs"},{"id":"edge_65","from":"node_185","to":"node_59","label":"cooccurs"},{"id":"edge_66","from":"node_185","to":"node_60","label":"cooccurs"},{"id":"edge_67","from":"node_185","to":"node_64","label":"cooccurs"},{"id":"edge_68","from":"node_185","to":"node_85","label":"cooccurs"},{"id":"edge_69","from":"node_185","to":"node_147","label":"cooccurs"},{"id":"edge_70","from":"node_185","to":"node_0","label":"cooccurs"},{"id":"edge_71","from":"node_185","to":"node_1","label":"cooccurs"},{"id":"edge_72","from":"node_185","to":"node_2","label":"cooccurs"},{"id":"edge_73","from":"node_185","to":"node_5","label":"cooccurs"},{"id":"edge_74","from":"node_185","to":"node_6","label":"cooccurs"},{"id":"edge_75","from":"node_185","to":"node_8","label":"cooccurs"},{"id":"edge_76","from":"node_185","to":"node_9","label":"cooccurs"},{"id":"edge_77","from":"node_185","to":"node_10","label":"cooccurs"},{"id":"edge_78","from":"node_185","to":"node_15","label":"cooccurs"},{"id":"edge_79","from":"node_185","to":"node_16","label":"cooccurs"},{"id":"edge_80","from":"node_185","to":"node_19","label":"cooccurs"},{"id":"edge_81","from":"node_185","to":"node_31","label":"cooccurs"},{"id":"edge_82","from":"node_185","to":"node_35","label":"cooccurs"},{"id":"edge_83","from":"node_185","to":"node_41","label":"cooccurs"},{"id":"edge_84","from":"node_185","to":"node_61","label":"cooccurs"},{"id":"edge_85","from":"node_185","to":"node_70","label":"cooccurs"},{"id":"edge_86","from":"node_185","to":"node_72","label":"cooccurs"},{"id":"edge_87","from":"node_185","to":"node_77","label":"cooccurs"},{"id":"edge_88","from":"node_185","to":"node_112","label":"cooccurs"},{"id":"edge_89","from":"node_185","to":"node_127","label":"cooccurs"},{"id":"edge_90","from":"node_185","to":"node_131","label":"cooccurs"},{"id":"edge_91","from":"node_185","to":"node_150","label":"cooccurs"},{"id":"edge_92","from":"node_185","to":"node_153","label":"cooccurs"},{"id":"edge_93","from":"node_185","to":"node_154","label":"cooccurs"},{"id":"edge_94","from":"node_185","to":"node_164","label":"cooccurs"},{"id":"edge_95","from":"node_185","to":"node_177","label":"cooccurs"},{"id":"edge_96","from":"node_59","to":"node_60","label":"cooccurs"},{"id":"edge_97","from":"node_59","to":"node_64","label":"cooccurs"},{"id":"edge_98","from":"node_59","to":"node_85","label":"cooccurs"},{"id":"edge_99","from":"node_59","to":"node_147","label":"cooccurs"}];
+
+        const nodes = new vis.DataSet(nodesData.map(n => ({
+            id: n.id,
+            label: n.label,
+            color: n.color,
+            size: n.size,
+            title: n.label + ' (' + n.type + ')'
+        })));
+
+        const edges = new vis.DataSet(edgesData.map(e => ({
+            from: e.from,
+            to: e.to,
+            label: e.label,
+            width: e.weight * 3,
+            font: { size: 10 }
+        })));
+
+        const container = document.getElementById('network');
+        const data = { nodes: nodes, edges: edges };
+        const options = {
+            physics: {
+                enabled: true,
+                forceAtlas2Based: {
+                    gravitationalConstant: -60,
+                    centralGravity: 0.005,
+                    springLength: 120,
+                    springConstant: 0.08,
+                    damping: 0.4,
+                    avoidOverlap: 0.8
+                },
+                stabilization: { iterations: 200, fit: true }
+            },
+            interaction: {
+                hover: true,
+                tooltipDelay: 100,
+                hideEdgesOnDrag: true
+            },
+            nodes: { shape: 'dot', borderWidth: 2 },
+            edges: { smooth: { type: 'continuous', roundness: 0.2 }, selectionWidth: 3 }
+        };
+
+        const network = new vis.Network(container, data, options);
+        network.once('stabilizationIterationsDone', () => {
+            network.setOptions({ physics: { enabled: false } });
+        });
+    </script>
+</body>
+</html>

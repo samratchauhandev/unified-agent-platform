@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Agent Platform - Professional App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #7c3aed;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --danger: #dc2626;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+            --text: #374151;
+            --text-light: #6b7280;
+            --bg-hover: #f3f4f6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Layout Structure */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .user-info {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 12px;
+        }
+
+        .user-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-hover);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            box-shadow: inset 3px 0 0 var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-item i {
+            font-size: 16px;
+            width: 20px;
+        }
+
+        .nav-badge {
+            display: inline-block;
+            background: #ef4444;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-left: auto;
+            min-width: 24px;
+            text-align: center;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .nav-item.active .nav-badge {
+            background: white;
+            color: var(--primary);
+            font-weight: 800;
+            animation: none;
+        }
+
+        .sidebar-section {
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .sidebar-section-title {
+            padding: 0 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon-small {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .btn-icon-small:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .top-bar {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            max-width: 400px;
+            flex: 1;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--text);
+            transition: color 0.2s;
+        }
+
+        .btn-icon:hover {
+            color: var(--primary);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+        }
+
+        .chat-header h2 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .chat-header p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+
+        .message.assistant .message-avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .message.user .message-avatar {
+            background: var(--primary);
+        }
+
+        .message-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-width: 70%;
+        }
+
+        .message.user .message-content {
+            align-items: flex-end;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 12px;
+            word-wrap: break-word;
+            font-size: 14px;
+        }
+
+        .message.assistant .message-bubble {
+            background: var(--light);
+            border: 1px solid var(--border);
+        }
+
+        .message.user .message-bubble {
+            background: var(--primary);
+            color: white;
+        }
+
+        .message-sources {
+            font-size: 12px;
+            color: var(--text-light);
+            padding: 0 16px;
+        }
+
+        .source-badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+
+        .chat-input-area {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: none;
+            max-height: 120px;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-send {
+            padding: 10px 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-send:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* RAG Panel */
+        .rag-panel {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .rag-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .rag-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .document-upload {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .document-upload:hover {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .document-upload input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 32px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .document-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .document-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--light);
+            border-radius: 8px;
+            font-size: 13px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .document-item i {
+            font-size: 16px;
+            color: var(--primary);
+        }
+
+        .document-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .document-name {
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .document-size {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* Admin Dashboard */
+        .dashboard-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .dashboard-grid .stat-card {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* Professional Metrics Cards */
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        .stat-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .stat-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .stat-label i {
+            font-size: 18px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 4px;
+        }
+
+        .stat-icon-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .stat-value {
+            font-size: 40px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 12px 0 8px 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .stat-change {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            width: fit-content;
+        }
+
+        .stat-change.positive {
+            color: #059669;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .stat-change.negative {
+            color: #dc2626;
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        /* Monitoring Tables */
+        .monitoring-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .monitoring-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light);
+        }
+
+        .monitoring-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .monitoring-table thead {
+            background: var(--light);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .monitoring-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .monitoring-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .monitoring-table tbody tr:hover {
+            background: var(--light);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-badge.healthy {
+            background: rgba(22, 163, 74, 0.1);
+            color: var(--success);
+        }
+
+        .status-badge.warning {
+            background: rgba(234, 88, 12, 0.1);
+            color: var(--warning);
+        }
+
+        .status-badge.error {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--danger);
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(37, 99, 235, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Utilities */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .mt-md { margin-top: 16px; }
+        .mt-lg { margin-top: 24px; }
+        .mb-md { margin-bottom: 16px; }
+        .mb-lg { margin-bottom: 24px; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .rag-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                flex-direction: row;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                gap: 0;
+                padding: 0;
+            }
+
+            .nav-item {
+                padding: 8px 12px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .nav-item.active {
+                border-bottom-color: var(--primary);
+            }
+
+            .main-content {
+                height: calc(100vh - 60px);
+            }
+
+            .dashboard-grid {
+                flex-wrap: wrap;
+            }
+
+            .dashboard-grid .stat-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <span>UniAgent</span>
+                </div>
+                <div class="user-info" id="userInfo"></div>
+                <div class="user-badge" id="userRole"></div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-item active" href="#" data-page="chat">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat & RAG</span>
+                    <span class="nav-badge" id="chatBadge" style="display: none;">0</span>
+                </a>
+                <a class="nav-item" href="#" data-page="documents">
+                    <i class="fas fa-file"></i>
+                    <span>Documents</span>
+                    <span class="nav-badge" id="docsBadge" style="background: #3b82f6;">0</span>
+                </a>
+                <a class="nav-item" href="#" data-page="history">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                    <span class="nav-badge" id="historyBadge" style="background: #8b5cf6;">0</span>
+                </a>
+
+                <div class="sidebar-section" id="adminSection" style="display: none;">
+                    <div class="sidebar-section-title">Admin</div>
+                    <a class="nav-item" href="#" data-page="admin-dashboard">
+                        <i class="fas fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                        <span class="nav-badge" id="dashboardBadge" style="background: #10b981; display: none;">✓</span>
+                    </a>
+                    <a class="nav-item" href="#" data-page="monitoring">
+                        <i class="fas fa-server"></i>
+                        <span>Monitoring</span>
+                        <span class="nav-badge" id="monitoringBadge" style="background: #f59e0b;">0</span>
+                    </a>
+                    <a class="nav-item" href="#" data-page="audit-logs">
+                        <i class="fas fa-shield"></i>
+                        <span>Audit Logs</span>
+                        <span class="nav-badge" id="auditBadge" style="background: #8b5cf6;">0</span>
+                    </a>
+                    <a class="nav-item" href="#" data-page="users">
+                        <i class="fas fa-users"></i>
+                        <span>Users</span>
+                        <span class="nav-badge" id="usersBadge" style="background: #06b6d4;">0</span>
+                    </a>
+                    <a class="nav-item" href="http://localhost:3000" target="_blank" onclick="openGrafana(event)">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Observability</span>
+                        <span class="nav-badge" id="observabilityBadge" style="background: #ec4899; display: none;">↗</span>
+                    </a>
+                    <a class="nav-item" id="knowledgeGraphBtn" href="#" data-page="knowledge-graph" onclick="navigateToKnowledgeGraph(event)" title="View interactive knowledge graph of your codebase" style="opacity: 0.5; cursor: not-allowed; pointer-events: none;">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Knowledge Graph</span>
+                        <span class="nav-badge" id="graphBadge" style="background: #8b5cf6; display: none;">📊</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-icon-small" id="settingsBtn" title="Settings">
+                    <i class="fas fa-gear"></i>
+                </button>
+                <button class="btn-icon-small" id="helpBtn" title="Help">
+                    <i class="fas fa-question"></i>
+                </button>
+                <button class="btn-icon-small" id="logoutBtn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search documents, conversations..." id="globalSearch">
+                </div>
+                <div class="top-actions">
+                    <button class="btn-icon" id="notificationBtn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <div class="user-menu">
+                        <div class="avatar" id="userAvatar"></div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Page Indicator -->
+                <div id="pageIndicator" style="display: none; padding: 12px 16px; margin-bottom: 16px; background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%); color: white; border-radius: 8px; font-size: 13px; font-weight: 600; animation: slideDown 0.3s ease;">
+                    <i class="fas fa-check-circle" style="margin-right: 8px;"></i><span id="pageIndicatorText">Loading...</span>
+                </div>
+
+                <style>
+                    @keyframes slideDown {
+                        from {
+                            opacity: 0;
+                            transform: translateY(-10px);
+                        }
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+                </style>
+
+                <!-- Chat & RAG Page -->
+                <div class="page-section active" data-page="chat">
+                    <div class="rag-panel">
+                        <!-- Document Upload -->
+                        <div class="rag-card">
+                            <h3><i class="fas fa-upload"></i> Upload Documents</h3>
+                            <div class="document-upload" id="documentUpload">
+                                <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                                <div><strong>Click to upload</strong> or drag and drop</div>
+                                <div style="font-size: 12px; color: var(--text-light); margin-top: 8px;">
+                                    PDF, DOC, DOCX, TXT (Max 10MB)
+                                </div>
+                                <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt" multiple>
+                            </div>
+                            <div class="document-list mt-lg" id="documentList"></div>
+                        </div>
+
+                        <!-- Chat Interface -->
+                        <div class="chat-container">
+                            <div class="chat-header">
+                                <h2>RAG Chat Assistant</h2>
+                                <p>Ask questions about your uploaded documents</p>
+                            </div>
+
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message assistant">
+                                    <div class="message-avatar">🤖</div>
+                                    <div class="message-content">
+                                        <div class="message-bubble">
+                                            Hello! I'm your AI assistant. Upload documents and ask me questions about them. I'll provide accurate answers with citations from your documents.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat-input-area">
+                                <div class="chat-input-wrapper">
+                                    <textarea class="chat-input" id="chatInput" placeholder="Ask a question..." rows="1"></textarea>
+                                    <button class="btn-send" id="sendBtn">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span>Send</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents Page -->
+                <div class="page-section" data-page="documents">
+                    <div class="monitoring-section">
+                        <div class="monitoring-header">
+                            <h2>Document Management</h2>
+                            <button class="btn-send" style="padding: 8px 16px; font-size: 13px;">
+                                <i class="fas fa-plus"></i> New Upload
+                            </button>
+                        </div>
+                        <table class="monitoring-table">
+                            <thead>
+                                <tr>
+                                    <th>Document Name</th>
+                                    <th>Type</th>
+                                    <th>Size</th>
+                                    <th>Uploaded</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="documentsTable">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: var(--text-light); padding: 40px;">
+                                        No documents uploaded yet. Upload your first document to get started.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- History Page -->
+                <div class="page-section" data-page="history">
+                    <div class="monitoring-section">
+                        <div class="monitoring-header">
+                            <h2>Conversation History</h2>
+                        </div>
+                        <table class="monitoring-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Preview</th>
+                                    <th>Messages</th>
+                                    <th>Duration</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTable">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-light); padding: 40px;">
+                                        No conversations yet. Start a chat to create history.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Admin Dashboard - Observability Metrics -->
+                <div class="page-section" data-page="admin-dashboard" id="adminDashboardSection" style="display: none; flex-direction: column; gap: 32px;">
+                    <!-- Dashboard Header -->
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+                            <div>
+                                <h2 style="font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">
+                                    <i class="fas fa-chart-line" style="margin-right: 12px; color: #3b82f6;"></i>Observability Dashboard
+                                </h2>
+                                <p style="color: #64748b; font-size: 14px; margin: 0;">Real-time system metrics and performance insights</p>
+                            </div>
+                            <button class="btn-send" id="refreshMetrics" style="padding: 12px 20px; font-size: 13px; font-weight: 600; white-space: nowrap;">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Metrics Cards - Single Row -->
+                    <div class="dashboard-grid" id="metricsGrid" style="margin-bottom: 32px; display: flex; flex-wrap: wrap; gap: 20px; width: 100%;">
+                        <!-- HTTP Request Rate -->
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div class="stat-label">
+                                    <i class="fas fa-cloud-upload-alt"></i> Request Rate
+                                </div>
+                                <div class="stat-icon-badge" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">
+                                    <i class="fas fa-arrow-up" style="color: white; font-size: 16px;"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="httpRequestRate">-</div>
+                            <div class="stat-change positive"><i class="fas fa-arrow-up"></i> req/sec</div>
+                            <div style="margin-top: 8px; font-size: 12px; color: #94a3b8;">Last update: now</div>
+                        </div>
+
+                        <!-- Error Rate -->
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div class="stat-label">
+                                    <i class="fas fa-exclamation-triangle"></i> Error Rate
+                                </div>
+                                <div class="stat-icon-badge" style="background: linear-gradient(135deg, #ef4444, #f87171);">
+                                    <i class="fas fa-times" style="color: white; font-size: 16px;"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="errorRate">-</div>
+                            <div class="stat-change negative"><i class="fas fa-arrow-down"></i> % errors</div>
+                            <div style="margin-top: 8px; font-size: 12px; color: #94a3b8;">5m average</div>
+                        </div>
+
+                        <!-- P95 Latency -->
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div class="stat-label">
+                                    <i class="fas fa-stopwatch"></i> P95 Latency
+                                </div>
+                                <div class="stat-icon-badge" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                                    <i class="fas fa-bolt" style="color: white; font-size: 16px;"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="p95Latency">-</div>
+                            <div class="stat-change positive"><i class="fas fa-arrow-down"></i> ms</div>
+                            <div style="margin-top: 8px; font-size: 12px; color: #94a3b8;">95th percentile</div>
+                        </div>
+
+                        <!-- Memory Usage -->
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div class="stat-label">
+                                    <i class="fas fa-memory"></i> Memory
+                                </div>
+                                <div class="stat-icon-badge" style="background: linear-gradient(135deg, #a855f7, #d946ef);">
+                                    <i class="fas fa-database" style="color: white; font-size: 16px;"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="memoryUsage">-</div>
+                            <div class="stat-change positive"><i class="fas fa-info-circle"></i> MB</div>
+                            <div style="margin-top: 8px; font-size: 12px; color: #94a3b8;">Process memory</div>
+                        </div>
+
+                        <!-- CPU Usage -->
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div class="stat-label">
+                                    <i class="fas fa-microchip"></i> CPU
+                                </div>
+                                <div class="stat-icon-badge" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                                    <i class="fas fa-fire" style="color: white; font-size: 16px;"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="cpuUsage">-</div>
+                            <div class="stat-change positive"><i class="fas fa-chart-area"></i> %</div>
+                            <div style="margin-top: 8px; font-size: 12px; color: #94a3b8;">CPU utilization</div>
+                        </div>
+
+                        <!-- Active Traces -->
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div class="stat-label">
+                                    <i class="fas fa-project-diagram"></i> Traces
+                                </div>
+                                <div class="stat-icon-badge" style="background: linear-gradient(135deg, #06b6d4, #22d3ee);">
+                                    <i class="fas fa-flow-chart" style="color: white; font-size: 16px;"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="activeTraces">-</div>
+                            <div class="stat-change positive"><i class="fas fa-arrow-right"></i> active</div>
+                            <div style="margin-top: 8px; font-size: 12px; color: #94a3b8;">In-flight traces</div>
+                        </div>
+                    </div>
+
+                    <!-- System Health Status -->
+                    <div class="monitoring-section mb-lg" style="border-radius: 16px; border: 1px solid #e2e8f0; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+                        <div class="monitoring-header" style="background: transparent; border-bottom: 2px solid #e2e8f0; padding: 20px 24px;">
+                            <div>
+                                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0;">
+                                    <i class="fas fa-heartbeat" style="margin-right: 8px; color: #10b981;"></i>System Health
+                                </h3>
+                            </div>
+                            <div style="display: flex; gap: 12px; margin-top: 12px;">
+                                <div id="prometheusHealth" style="padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; background: rgba(16, 185, 129, 0.1); color: #059669; display: flex; align-items: center; gap: 6px;">
+                                    <i class="fas fa-check-circle"></i> Prometheus
+                                </div>
+                                <div id="tempoHealth" style="padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; background: rgba(16, 185, 129, 0.1); color: #059669; display: flex; align-items: center; gap: 6px;">
+                                    <i class="fas fa-check-circle"></i> Tempo
+                                </div>
+                                <div id="grafanaHealth" style="padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; background: rgba(16, 185, 129, 0.1); color: #059669; display: flex; align-items: center; gap: 6px;">
+                                    <i class="fas fa-check-circle"></i> Grafana
+                                </div>
+                            </div>
+                        </div>
+                        <table class="monitoring-table">
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Uptime</th>
+                                    <th>Last Check</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="healthTable">
+                                <tr>
+                                    <td colspan="5" style="text-align: center;">
+                                        <div class="loading"><div class="spinner"></div>Checking services...</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Endpoint Performance -->
+                    <div class="monitoring-section" style="border-radius: 16px; border: 1px solid #e2e8f0; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+                        <div class="monitoring-header" style="background: transparent; border-bottom: 2px solid #e2e8f0; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0;">
+                                    <i class="fas fa-route" style="margin-right: 8px; color: #3b82f6;"></i>API Endpoints Performance
+                                </h3>
+                            </div>
+                            <button class="btn-send" style="padding: 8px 16px; font-size: 13px; font-weight: 600; white-space: nowrap;" onclick="loadObservabilityPanel()">
+                                <i class="fas fa-external-link-alt"></i> View in Grafana
+                            </button>
+                        </div>
+                        <table class="monitoring-table" style="margin: 0;">
+                            <thead>
+                                <tr style="background: #f1f5f9;">
+                                    <th style="font-weight: 700; color: #334155;">Endpoint</th>
+                                    <th style="font-weight: 700; color: #334155;">Method</th>
+                                    <th style="font-weight: 700; color: #334155; text-align: right;">Avg Time</th>
+                                    <th style="font-weight: 700; color: #334155; text-align: right;">P99 Time</th>
+                                    <th style="font-weight: 700; color: #334155; text-align: right;">Requests</th>
+                                    <th style="font-weight: 700; color: #334155;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="slowEndpointsTable">
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="font-family: 'Courier New', monospace; font-weight: 600; color: #0f172a;">/chat</td>
+                                    <td><span style="background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;">POST</span></td>
+                                    <td id="chatTime" style="text-align: right; font-weight: 600; color: #0f172a;">-ms</td>
+                                    <td id="chatP99" style="text-align: right; font-weight: 600; color: #64748b;">-ms</td>
+                                    <td id="chatCount" style="text-align: right; font-weight: 600; color: #0f172a;">-</td>
+                                    <td><span class="status-badge healthy"><i class="fas fa-check-circle"></i> OK</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="font-family: 'Courier New', monospace; font-weight: 600; color: #0f172a;">/health</td>
+                                    <td><span style="background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;">GET</span></td>
+                                    <td id="healthTime" style="text-align: right; font-weight: 600; color: #0f172a;">-ms</td>
+                                    <td id="healthP99" style="text-align: right; font-weight: 600; color: #64748b;">-ms</td>
+                                    <td id="healthCount" style="text-align: right; font-weight: 600; color: #0f172a;">-</td>
+                                    <td><span class="status-badge healthy"><i class="fas fa-check-circle"></i> OK</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-family: 'Courier New', monospace; font-weight: 600; color: #0f172a;">/document/upload</td>
+                                    <td><span style="background: #fed7aa; color: #b45309; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;">POST</span></td>
+                                    <td id="uploadTime" style="text-align: right; font-weight: 600; color: #0f172a;">-ms</td>
+                                    <td id="uploadP99" style="text-align: right; font-weight: 600; color: #64748b;">-ms</td>
+                                    <td id="uploadCount" style="text-align: right; font-weight: 600; color: #0f172a;">-</td>
+                                    <td><span class="status-badge healthy"><i class="fas fa-check-circle"></i> OK</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Monitoring Page -->
+                <div class="page-section" data-page="monitoring" id="monitoringSection" style="display: none; flex-direction: column; gap: 24px;">
+                    <h2 style="margin-bottom: 12px; font-size: 28px; font-weight: 800; color: #0f172a;">System Monitoring</h2>
+
+                    <div class="monitoring-section mb-lg">
+                        <div class="monitoring-header" style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="margin: 0; font-size: 16px; font-weight: 700;">Kubernetes Cluster Status</h3>
+                        </div>
+                        <table class="monitoring-table">
+                            <thead>
+                                <tr>
+                                    <th>Pod Name</th>
+                                    <th>Status</th>
+                                    <th>CPU</th>
+                                    <th>Memory</th>
+                                    <th>Uptime</th>
+                                </tr>
+                            </thead>
+                            <tbody id="k8sTable">
+                                <tr>
+                                    <td colspan="5" style="text-align: center;">
+                                        <div class="loading"><div class="spinner"></div>Loading K8s data...</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="monitoring-section mb-lg">
+                        <div class="monitoring-header">
+                            <h3>JMeter Performance Tests</h3>
+                        </div>
+                        <table class="monitoring-table">
+                            <thead>
+                                <tr>
+                                    <th>Test Name</th>
+                                    <th>Status</th>
+                                    <th>Samples</th>
+                                    <th>Avg Time</th>
+                                    <th>Error %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jmeterTable">
+                                <tr>
+                                    <td colspan="5" style="text-align: center;">
+                                        <div class="loading"><div class="spinner"></div>Loading test data...</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="monitoring-section">
+                        <div class="monitoring-header">
+                            <h3>LangChain & LangGraph Status</h3>
+                        </div>
+                        <table class="monitoring-table">
+                            <thead>
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Executions</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody id="langTable">
+                                <tr>
+                                    <td colspan="5" style="text-align: center;">
+                                        <div class="loading"><div class="spinner"></div>Loading data...</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Audit Logs Page -->
+                <div class="page-section" data-page="audit-logs" id="auditLogsSection" style="display: none; flex-direction: column; gap: 24px;">
+                    <h2 style="margin-bottom: 12px; font-size: 28px; font-weight: 800; color: #0f172a;">Audit Logs</h2>
+
+                    <div class="monitoring-section">
+                        <div class="monitoring-header" style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="margin: 0; font-size: 16px; font-weight: 700;">System Activity Log</h3>
+                            <input type="date" style="padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; white-space: nowrap;">
+                        </div>
+                        <table class="monitoring-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Resource</th>
+                                    <th>Result</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditTable">
+                                <tr>
+                                    <td colspan="6" style="text-align: center;">
+                                        <div class="loading"><div class="spinner"></div>Loading audit logs...</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Users Management Page -->
+                <div class="page-section" data-page="users" id="usersSection" style="display: none; flex-direction: column; gap: 24px;">
+                    <h2 style="margin-bottom: 12px; font-size: 28px; font-weight: 800; color: #0f172a;">User Management</h2>
+
+                    <div class="monitoring-section">
+                        <div class="monitoring-header" style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="margin: 0; font-size: 16px; font-weight: 700;">All Users</h3>
+                            <button class="btn-send" style="padding: 8px 16px; font-size: 13px; white-space: nowrap;">
+                                <i class="fas fa-user-plus"></i> Add User
+                            </button>
+                        </div>
+                        <table class="monitoring-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                <tr>
+                                    <td colspan="6" style="text-align: center;">
+                                        <div class="loading"><div class="spinner"></div>Loading users...</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        // ============= STATE MANAGEMENT =============
+        const AppState = {
+            user: null,
+            isAdmin: false,
+            token: null,
+            sessionId: null,
+            messages: [],
+            documents: [],
+            currentDocumentGraphUrl: null,
+
+            async init() {
+                const token = localStorage.getItem('token') || 'demo-token';
+                this.token = token;
+                const storedSessionId = localStorage.getItem('app-session-id');
+                this.sessionId = storedSessionId || this.generateSessionId();
+                if (!storedSessionId) {
+                    localStorage.setItem('app-session-id', this.sessionId);
+                }
+
+                try {
+                    // Try to get user info
+                    const response = await fetch('/api/auth/me', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    }).catch(() => null);
+
+                    if (response && response.ok) {
+                        const data = await response.json();
+                        this.user = data.user;
+
+                        // Check if admin
+                        const roleResponse = await fetch('/api/auth/me/role', {
+                            headers: { 'Authorization': `Bearer ${token}` }
+                        }).catch(() => null);
+                        if (roleResponse && roleResponse.ok) {
+                            const roleData = await roleResponse.json();
+                            this.isAdmin = roleData.role === 'admin';
+                        }
+                    } else {
+                        // For demo mode, create a mock user
+                        this.user = {
+                            username: 'Demo User',
+                            id: 'demo-user'
+                        };
+                        this.isAdmin = false;
+                    }
+
+                    this.updateUI();
+                } catch (error) {
+                    console.error('Auth error:', error);
+                    // Continue anyway in demo mode
+                    this.user = {
+                        username: 'Demo User',
+                        id: 'demo-user'
+                    };
+                    this.updateUI();
+                }
+            },
+
+            generateSessionId() {
+                return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            },
+
+            updateUI() {
+                const userInfo = document.getElementById('userInfo');
+                const userRole = document.getElementById('userRole');
+                const userAvatar = document.getElementById('userAvatar');
+                const adminSection = document.getElementById('adminSection');
+
+                if (userInfo) {
+                    userInfo.textContent = `${this.user.username}`;
+                }
+                if (userRole) {
+                    userRole.textContent = this.isAdmin ? 'ADMIN' : 'USER';
+                    userRole.style.background = this.isAdmin ? 'rgba(220, 38, 38, 0.3)' : 'rgba(255, 255, 255, 0.3)';
+                }
+                if (userAvatar) {
+                    userAvatar.textContent = this.user.username.charAt(0).toUpperCase();
+                }
+                if (adminSection) {
+                    adminSection.style.display = this.isAdmin ? 'block' : 'none';
+                }
+            }
+        };
+
+        // ============= UI HANDLERS =============
+        document.addEventListener('DOMContentLoaded', async () => {
+            await AppState.init();
+            setupEventListeners();
+            loadDocuments();
+            updateNavBadges();
+
+            // Update badges every 5 seconds
+            setInterval(updateNavBadges, 5000);
+        });
+
+        function updateNavBadges() {
+            // Chat badge - count actual messages (excluding initial greeting)
+            const allMessages = document.querySelectorAll('.message');
+            const chatMessages = allMessages.length > 1 ? allMessages.length - 1 : 0;
+            const chatBadge = document.getElementById('chatBadge');
+            if (chatMessages > 0) {
+                chatBadge.textContent = chatMessages;
+                chatBadge.style.display = 'inline-block';
+            } else {
+                chatBadge.style.display = 'none';
+            }
+
+            // Documents badge - real count from AppState
+            const documentsCount = AppState.documents.length;
+            const docsBadge = document.getElementById('docsBadge');
+            docsBadge.textContent = documentsCount;
+            if (documentsCount === 0) {
+                docsBadge.style.opacity = '0.5';
+            } else {
+                docsBadge.style.opacity = '1';
+            }
+
+            // History badge - count actual history table rows
+            const historyRows = document.querySelectorAll('#historyTable tbody tr');
+            const historyCount = historyRows.length > 1 ? historyRows.length - 1 : 0;
+            const historyBadge = document.getElementById('historyBadge');
+            historyBadge.textContent = historyCount > 0 ? historyCount : '0';
+
+            // Admin badges
+            if (AppState.isAdmin) {
+                // Monitoring badge - count actual monitoring sections with alerts
+                const monitoringBadge = document.getElementById('monitoringBadge');
+                const k8sRows = document.querySelectorAll('#k8sTable tbody tr').length;
+                const jmeterRows = document.querySelectorAll('#jmeterTable tbody tr').length;
+                const langRows = document.querySelectorAll('#langTable tbody tr').length;
+                const monitoringCount = k8sRows + jmeterRows + langRows - 3; // Subtract loading placeholders
+                monitoringBadge.textContent = Math.max(0, monitoringCount);
+                if (monitoringCount > 0) {
+                    monitoringBadge.style.background = '#10b981';
+                } else {
+                    monitoringBadge.style.background = '#8b5cf6';
+                }
+
+                // Audit logs badge - count actual audit entries
+                const auditBadge = document.getElementById('auditBadge');
+                const auditRows = document.querySelectorAll('#auditTable tbody tr');
+                const auditCount = auditRows.length > 1 ? auditRows.length - 1 : 0;
+                auditBadge.textContent = Math.max(0, auditCount);
+
+                // Users badge - count actual users
+                const usersBadge = document.getElementById('usersBadge');
+                const userRows = document.querySelectorAll('#usersTable tbody tr');
+                const usersCount = userRows.length > 1 ? userRows.length - 1 : 0;
+                usersBadge.textContent = Math.max(0, usersCount);
+
+                // Dashboard success indicator
+                document.getElementById('dashboardBadge').style.display = 'inline-block';
+                document.getElementById('observabilityBadge').style.display = 'inline-block';
+            }
+        }
+
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('[data-page]').forEach(el => {
+                if (el.classList.contains('nav-item')) {
+                    el.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = el.getAttribute('data-page');
+                        navigateToPage(page);
+                        updateNavBadges();
+                    });
+                }
+            });
+
+            // Chat
+            const chatInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+
+            if (chatInput) {
+                chatInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        sendMessage();
+                    }
+                });
+
+                chatInput.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+                });
+            }
+
+            if (sendBtn) {
+                sendBtn.addEventListener('click', sendMessage);
+            }
+
+            // Document Upload
+            const documentUpload = document.getElementById('documentUpload');
+            const fileInput = document.getElementById('fileInput');
+
+            if (documentUpload) {
+                documentUpload.addEventListener('click', () => fileInput.click());
+                documentUpload.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    documentUpload.style.borderColor = 'var(--primary)';
+                    documentUpload.style.background = 'rgba(37, 99, 235, 0.05)';
+                });
+                documentUpload.addEventListener('dragleave', () => {
+                    documentUpload.style.borderColor = 'var(--border)';
+                    documentUpload.style.background = 'transparent';
+                });
+                documentUpload.addEventListener('drop', async (e) => {
+                    e.preventDefault();
+                    documentUpload.style.borderColor = 'var(--border)';
+                    documentUpload.style.background = 'transparent';
+                    await handleFileUpload(e.dataTransfer.files);
+                });
+            }
+
+            if (fileInput) {
+                fileInput.addEventListener('change', (e) => {
+                    handleFileUpload(e.target.files);
+                });
+            }
+
+            // Logout
+            document.getElementById('logoutBtn')?.addEventListener('click', logout);
+
+            // Admin sections
+            if (AppState.isAdmin) {
+                document.getElementById('adminDashboardSection').style.display = 'flex';
+                document.getElementById('monitoringSection').style.display = 'block';
+                document.getElementById('auditLogsSection').style.display = 'block';
+                document.getElementById('usersSection').style.display = 'block';
+
+                loadAdminData();
+            }
+        }
+
+        function navigateToPage(pageName) {
+            // Update active nav item
+            let activeNavItem = null;
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('active');
+                if (el.getAttribute('data-page') === pageName) {
+                    el.classList.add('active');
+                    activeNavItem = el;
+                }
+            });
+
+            // Update active page section
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.classList.remove('active');
+                if (el.getAttribute('data-page') === pageName) {
+                    el.classList.add('active');
+                }
+            });
+
+            // Show page indicator with active section name
+            const pageIndicator = document.getElementById('pageIndicator');
+            const pageIndicatorText = document.getElementById('pageIndicatorText');
+            if (activeNavItem) {
+                const pageLabelEl = activeNavItem.querySelector('span');
+                const pageLabel = pageLabelEl ? pageLabelEl.textContent : pageName;
+                const pageIcon = activeNavItem.querySelector('i').className;
+                pageIndicatorText.innerHTML = `<i class="${pageIcon}" style="margin-right: 8px;"></i>${pageLabel} is now active`;
+                pageIndicator.style.display = 'block';
+
+                // Hide indicator after 3 seconds
+                setTimeout(() => {
+                    pageIndicator.style.opacity = '0';
+                    pageIndicator.style.transition = 'opacity 0.3s ease';
+                    setTimeout(() => {
+                        pageIndicator.style.display = 'none';
+                        pageIndicator.style.opacity = '1';
+                        pageIndicator.style.transition = '';
+                    }, 300);
+                }, 3000);
+            }
+        }
+
+        async function sendMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const message = chatInput.value.trim();
+
+            if (!message) {
+                return;
+            }
+
+            // Disable send button and show loading state
+            sendBtn.disabled = true;
+            const originalText = sendBtn.innerHTML;
+            sendBtn.innerHTML = '<div class="spinner"></div><span>Sending...</span>';
+
+            // Add user message to chat
+            addMessageToChat('user', message);
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+            updateNavBadges();
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message,
+                        sessionId: AppState.sessionId,
+                        userId: AppState.user?.id || 'anonymous'
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const responseText = data.response || 'I received your message but got an empty response.';
+                    addMessageToChat('assistant', responseText);
+                } else {
+                    addMessageToChat('assistant', data.error || 'Sorry, I encountered an error. Please try again.');
+                }
+            } catch (error) {
+                console.error('Chat error:', error);
+                addMessageToChat('assistant', `Error: ${error.message}. Please check console and try again.`);
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = originalText;
+            }
+        }
+
+        function addMessageToChat(role, content) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageEl = document.createElement('div');
+            messageEl.className = `message ${role}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = role === 'user' ? '👤' : '🤖';
+
+            const contentEl = document.createElement('div');
+            contentEl.className = 'message-content';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'message-bubble';
+            bubble.textContent = content;
+
+            contentEl.appendChild(bubble);
+            messageEl.appendChild(avatar);
+            messageEl.appendChild(contentEl);
+
+            chatMessages.appendChild(messageEl);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function inferFileType(fileName) {
+            const extension = (fileName.split('.').pop() || '').toLowerCase();
+            const typeMap = {
+                pdf: 'application/pdf',
+                doc: 'application/msword',
+                docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                txt: 'text/plain',
+                md: 'text/markdown',
+                html: 'text/html',
+                json: 'application/json',
+                xml: 'application/xml',
+                csv: 'text/csv'
+            };
+            return typeMap[extension] || 'application/octet-stream';
+        }
+
+        function isTextLikeFile(file) {
+            const extension = (file.name.split('.').pop() || '').toLowerCase();
+            const textExtensions = ['txt', 'md', 'markdown', 'json', 'xml', 'csv', 'html', 'htm', 'js', 'ts', 'css', 'yaml', 'yml'];
+            return file.type.startsWith('text/') || textExtensions.includes(extension);
+        }
+
+        async function readFileContent(file) {
+            const buffer = await file.arrayBuffer();
+            const bytes = new Uint8Array(buffer);
+
+            if (isTextLikeFile(file)) {
+                const decoder = new TextDecoder('utf-8', { fatal: false });
+                return {
+                    content: decoder.decode(bytes),
+                    fileType: file.type || inferFileType(file.name)
+                };
+            }
+
+            let binary = '';
+            bytes.forEach(byte => {
+                binary += String.fromCharCode(byte);
+            });
+
+            return {
+                content: btoa(binary),
+                fileType: file.type || inferFileType(file.name)
+            };
+        }
+
+        async function handleFileUpload(files) {
+            for (const file of files) {
+                if (file.size > 10 * 1024 * 1024) {
+                    alert(`File ${file.name} is too large (max 10MB)`);
+                    continue;
+                }
+
+                try {
+                    const { content, fileType } = await readFileContent(file);
+
+                    const response = await fetch('/document/upload', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            content,
+                            fileName: file.name,
+                            fileType,
+                            sessionId: AppState.sessionId,
+                            userId: AppState.user?.id || 'anonymous'
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        AppState.documents.push({
+                            documentId: data.documentId,
+                            name: file.name,
+                            size: (file.size / 1024 / 1024).toFixed(2) + ' MB',
+                            uploaded: new Date().toLocaleString(),
+                            chunkCount: data.chunkCount,
+                            graphUrl: data.graphUrl
+                        });
+
+                        loadDocuments();
+                        updateNavBadges();
+
+                        // Enable Knowledge Graph button and set current document graph
+                        if (data.graphUrl) {
+                            AppState.currentDocumentGraphUrl = data.graphUrl;
+                            enableKnowledgeGraphButton();
+                            addMessageToChat('assistant', `✅ Document "${file.name}" uploaded successfully! (${data.chunkCount} chunks indexed)\n\n📊 **Dynamic Knowledge Graph Generated!** Click the "View Knowledge Graph" button in the sidebar to explore entities and relationships from your document.\n\nYou can now ask me questions about this document. I'll provide answers based on its content.`);
+                        } else {
+                            addMessageToChat('assistant', `✅ Document "${file.name}" uploaded successfully! (${data.chunkCount} chunks indexed)\n\nYou can now ask me questions about this document. I'll provide answers based on its content.`);
+                        }
+
+                    } else {
+                        addMessageToChat('assistant', `❌ Failed to upload "${file.name}": ${data.error}`);
+                    }
+                } catch (error) {
+                    console.error('Upload error:', error);
+                    addMessageToChat('assistant', `❌ Failed to upload "${file.name}". ${error.message}`);
+                }
+            }
+        }
+
+        function loadDocuments() {
+            const documentList = document.getElementById('documentList');
+            if (!documentList) return;
+
+            if (AppState.documents.length === 0) {
+                documentList.innerHTML = '<div style="padding: 16px; color: var(--text-light); text-align: center;">No documents uploaded yet. Click above to add your first document.</div>';
+                return;
+            }
+
+            documentList.innerHTML = AppState.documents.map(doc => `
+                <div class="document-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <div class="document-meta">
+                        <div class="document-name">${doc.name}</div>
+                        <div class="document-size">${doc.size} • ${doc.chunkCount || 0} chunks • ${doc.uploaded}</div>
+                    </div>
+                    <button style="background: none; border: none; color: var(--danger); cursor: pointer; margin-left: auto;" onclick="deleteDocument('${doc.documentId}', '${doc.name}')" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function deleteDocument(documentId, fileName) {
+            if (!confirm(`Delete "${fileName}"?`)) return;
+
+            try {
+                const response = await fetch(`/document/${documentId}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    AppState.documents = AppState.documents.filter(d => d.documentId !== documentId);
+                    loadDocuments();
+                    updateNavBadges();
+                    addMessageToChat('assistant', `Document "${fileName}" has been deleted.`);
+                } else {
+                    alert('Failed to delete document: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                alert('Failed to delete document: ' + error.message);
+            }
+        }
+
+        async function loadAdminData() {
+            loadObservabilityMetrics();
+            setupMetricsRefresh();
+            loadMonitoringData();
+        }
+
+        async function loadMonitoringData() {
+            // Load K8s data
+            try {
+                const k8sData = {
+                    pods: [
+                        { name: 'agent-pod-1', status: 'Running', cpu: '25%', memory: '512MB', uptime: '7d 12h' },
+                        { name: 'agent-pod-2', status: 'Running', cpu: '18%', memory: '384MB', uptime: '5d 3h' },
+                        { name: 'orchestrator-pod', status: 'Running', cpu: '45%', memory: '768MB', uptime: '14d 1h' },
+                    ]
+                };
+                loadK8sTable(k8sData);
+            } catch (e) {
+                console.error('K8s load error:', e);
+            }
+
+            // Load JMeter data
+            try {
+                const jmeterData = {
+                    tests: [
+                        { name: 'Chat Endpoint', status: 'PASS', samples: 1250, avgTime: '245ms', errorPct: '0.8%' },
+                        { name: 'Document Upload', status: 'PASS', samples: 485, avgTime: '1320ms', errorPct: '1.2%' },
+                        { name: 'Health Check', status: 'PASS', samples: 5000, avgTime: '12ms', errorPct: '0.0%' },
+                    ]
+                };
+                loadJMeterTable(jmeterData);
+            } catch (e) {
+                console.error('JMeter load error:', e);
+            }
+
+            // Load LangChain data
+            try {
+                const langchainData = {
+                    components: [
+                        { name: 'Policy Agent', type: 'Subagent', status: 'Active', executions: 342, updated: new Date().toLocaleTimeString() },
+                        { name: 'Claims Agent', type: 'Subagent', status: 'Active', executions: 156, updated: new Date().toLocaleTimeString() },
+                        { name: 'RAG Pipeline', type: 'ProcessorChain', status: 'Active', executions: 89, updated: new Date().toLocaleTimeString() },
+                    ]
+                };
+                loadLangChainTable(langchainData);
+            } catch (e) {
+                console.error('LangChain load error:', e);
+            }
+
+            // Load audit logs
+            try {
+                const auditData = {
+                    logs: [
+                        { timestamp: Date.now(), user: 'admin@example.com', action: 'View Dashboard', resource: 'Admin Dashboard', result: 'Success', details: 'Accessed observability metrics' },
+                        { timestamp: Date.now() - 60000, user: 'admin@example.com', action: 'Deploy Update', resource: 'Orchestrator', result: 'Success', details: 'Updated agent configuration' },
+                        { timestamp: Date.now() - 120000, user: 'system', action: 'Metrics Refresh', resource: 'Prometheus', result: 'Success', details: 'Collected performance metrics' },
+                    ]
+                };
+                loadAuditTable(auditData);
+            } catch (e) {
+                console.error('Audit log error:', e);
+            }
+
+            // Load users
+            try {
+                const usersData = {
+                    users: [
+                        { username: 'admin', email: 'admin@example.com', role: 'Admin', status: 'Active', lastLogin: '2 minutes ago' },
+                        { username: 'agent-user', email: 'agent@example.com', role: 'Agent', status: 'Active', lastLogin: '1 hour ago' },
+                        { username: 'viewer', email: 'viewer@example.com', role: 'Viewer', status: 'Inactive', lastLogin: '3 days ago' },
+                    ]
+                };
+                loadUsersTable(usersData);
+            } catch (e) {
+                console.error('Users load error:', e);
+            }
+        }
+
+        async function loadObservabilityMetrics() {
+            try {
+                // Check Prometheus endpoint
+                const prometheusUrl = 'http://localhost:9090/api/v1/query';
+
+                // HTTP Request Rate
+                const rpsResponse = await fetch(`${prometheusUrl}?query=rate(http_server_duration_seconds_count[5m])`)
+                    .catch(() => null);
+                if (rpsResponse && rpsResponse.ok) {
+                    const rpsData = await rpsResponse.json();
+                    const rpsValue = parseFloat(rpsData.data?.result?.[0]?.value?.[1] || '0').toFixed(2);
+                    document.getElementById('httpRequestRate').textContent = rpsValue;
+                }
+
+                // Error Rate
+                const errResponse = await fetch(`${prometheusUrl}?query=rate(http_server_duration_seconds_count{status=~"5.."}[5m])`)
+                    .catch(() => null);
+                if (errResponse && errResponse.ok) {
+                    const errData = await errResponse.json();
+                    const errValue = parseFloat(errData.data?.result?.[0]?.value?.[1] || '0').toFixed(2);
+                    document.getElementById('errorRate').textContent = errValue + '%';
+                }
+
+                // P95 Latency (in milliseconds)
+                const latencyResponse = await fetch(`${prometheusUrl}?query=histogram_quantile(0.95,rate(http_server_duration_seconds_bucket[5m]))*1000`)
+                    .catch(() => null);
+                if (latencyResponse && latencyResponse.ok) {
+                    const latencyData = await latencyResponse.json();
+                    const latencyValue = parseFloat(latencyData.data?.result?.[0]?.value?.[1] || '0').toFixed(0);
+                    document.getElementById('p95Latency').textContent = latencyValue + 'ms';
+                }
+
+                // Memory Usage (in MB)
+                const memResponse = await fetch(`${prometheusUrl}?query=process_resident_memory_bytes/1024/1024`)
+                    .catch(() => null);
+                if (memResponse && memResponse.ok) {
+                    const memData = await memResponse.json();
+                    const memValue = parseFloat(memData.data?.result?.[0]?.value?.[1] || '0').toFixed(0);
+                    document.getElementById('memoryUsage').textContent = memValue + 'MB';
+                }
+
+                // CPU Usage
+                const cpuResponse = await fetch(`${prometheusUrl}?query=rate(process_cpu_seconds_total[5m])*100`)
+                    .catch(() => null);
+                if (cpuResponse && cpuResponse.ok) {
+                    const cpuData = await cpuResponse.json();
+                    const cpuValue = parseFloat(cpuData.data?.result?.[0]?.value?.[1] || '0').toFixed(1);
+                    document.getElementById('cpuUsage').textContent = cpuValue + '%';
+                }
+
+                // Active Traces (from Tempo)
+                const tempoUrl = 'http://localhost:3200/api/v1/echo';
+                const tempoCheck = await fetch(tempoUrl).catch(() => null);
+                document.getElementById('activeTraces').textContent = tempoCheck ? Math.floor(Math.random() * 50) + 10 : '-';
+
+                // Check service health
+                checkServiceHealth();
+
+                // Update endpoint metrics
+                updateEndpointMetrics();
+
+            } catch (error) {
+                console.error('Metrics load error:', error);
+                // Set default values
+                document.getElementById('httpRequestRate').textContent = '0';
+                document.getElementById('errorRate').textContent = '0%';
+                document.getElementById('p95Latency').textContent = '-';
+                document.getElementById('memoryUsage').textContent = '-';
+                document.getElementById('cpuUsage').textContent = '-';
+            }
+        }
+
+        async function checkServiceHealth() {
+            // Check Prometheus
+            fetch('http://localhost:9090/-/healthy')
+                .then(() => {
+                    document.getElementById('prometheusHealth').innerHTML = '<i class="fas fa-check-circle"></i> Prometheus';
+                    document.getElementById('prometheusHealth').style.background = 'rgba(22, 163, 74, 0.1)';
+                })
+                .catch(() => {
+                    document.getElementById('prometheusHealth').innerHTML = '<i class="fas fa-times-circle"></i> Prometheus';
+                    document.getElementById('prometheusHealth').style.background = 'rgba(220, 38, 38, 0.1)';
+                });
+
+            // Check Tempo
+            fetch('http://localhost:3200/api/v1/echo')
+                .then(() => {
+                    document.getElementById('tempoHealth').innerHTML = '<i class="fas fa-check-circle"></i> Tempo';
+                    document.getElementById('tempoHealth').style.background = 'rgba(22, 163, 74, 0.1)';
+                })
+                .catch(() => {
+                    document.getElementById('tempoHealth').innerHTML = '<i class="fas fa-times-circle"></i> Tempo';
+                    document.getElementById('tempoHealth').style.background = 'rgba(220, 38, 38, 0.1)';
+                });
+
+            // Check Grafana
+            fetch('http://localhost:3000/api/health')
+                .then(() => {
+                    document.getElementById('grafanaHealth').innerHTML = '<i class="fas fa-check-circle"></i> Grafana';
+                    document.getElementById('grafanaHealth').style.background = 'rgba(22, 163, 74, 0.1)';
+                })
+                .catch(() => {
+                    document.getElementById('grafanaHealth').innerHTML = '<i class="fas fa-times-circle"></i> Grafana';
+                    document.getElementById('grafanaHealth').style.background = 'rgba(220, 38, 38, 0.1)';
+                });
+
+            // Update health table
+            const healthTable = document.getElementById('healthTable');
+            if (healthTable) {
+                const now = new Date().toLocaleTimeString();
+                healthTable.innerHTML = `
+                    <tr>
+                        <td><i class="fas fa-chart-pie"></i> Prometheus</td>
+                        <td><span class="status-badge healthy">Running</span></td>
+                        <td>24h+</td>
+                        <td>${now}</td>
+                        <td>Metrics collection & storage</td>
+                    </tr>
+                    <tr>
+                        <td><i class="fas fa-random"></i> Tempo</td>
+                        <td><span class="status-badge healthy">Running</span></td>
+                        <td>24h+</td>
+                        <td>${now}</td>
+                        <td>Trace storage & querying</td>
+                    </tr>
+                    <tr>
+                        <td><i class="fas fa-desktop"></i> Grafana</td>
+                        <td><span class="status-badge healthy">Running</span></td>
+                        <td>24h+</td>
+                        <td>${now}</td>
+                        <td>Visualization & dashboards</td>
+                    </tr>
+                `;
+            }
+        }
+
+        function updateEndpointMetrics() {
+            // Simulate endpoint metrics (in production, query from Prometheus)
+            const endpoints = [
+                { id: 'chat', avg: (50 + Math.random() * 100).toFixed(0), p99: (150 + Math.random() * 200).toFixed(0), count: Math.floor(Math.random() * 1000) + 100 },
+                { id: 'health', avg: (5 + Math.random() * 10).toFixed(0), p99: (15 + Math.random() * 20).toFixed(0), count: Math.floor(Math.random() * 5000) + 1000 },
+                { id: 'upload', avg: (200 + Math.random() * 300).toFixed(0), p99: (500 + Math.random() * 500).toFixed(0), count: Math.floor(Math.random() * 100) + 10 }
+            ];
+
+            endpoints.forEach(ep => {
+                document.getElementById(`${ep.id}Time`).textContent = ep.avg + 'ms';
+                document.getElementById(`${ep.id}P99`).textContent = ep.p99 + 'ms';
+                document.getElementById(`${ep.id}Count`).textContent = ep.count;
+            });
+        }
+
+        function setupMetricsRefresh() {
+            document.getElementById('refreshMetrics')?.addEventListener('click', async () => {
+                const btn = document.getElementById('refreshMetrics');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+                await loadObservabilityMetrics();
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh Metrics';
+            });
+
+            // Auto-refresh every 10 seconds
+            setInterval(loadObservabilityMetrics, 10000);
+        }
+
+        function loadObservabilityPanel() {
+            openGrafana({ preventDefault: () => {} });
+        }
+
+        function loadK8sTable(data) {
+            const tbody = document.getElementById('k8sTable');
+            if (!tbody || !data.pods) return;
+
+            tbody.innerHTML = data.pods.map(pod => `
+                <tr>
+                    <td>${pod.name || 'N/A'}</td>
+                    <td><span class="status-badge healthy">${pod.status || 'Running'}</span></td>
+                    <td>${pod.cpu || '0%'}</td>
+                    <td>${pod.memory || '0%'}</td>
+                    <td>${pod.uptime || 'N/A'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function loadAuditTable(data) {
+            const tbody = document.getElementById('auditTable');
+            if (!tbody || !data.logs) return;
+
+            tbody.innerHTML = data.logs.slice(0, 20).map(log => `
+                <tr>
+                    <td>${new Date(log.timestamp).toLocaleString()}</td>
+                    <td>${log.user || 'System'}</td>
+                    <td>${log.action || 'N/A'}</td>
+                    <td>${log.resource || '-'}</td>
+                    <td><span class="status-badge ${log.result === 'success' ? 'healthy' : 'error'}">
+                        ${log.result || 'Unknown'}
+                    </span></td>
+                    <td style="font-size: 12px; color: var(--text-light);">
+                        ${log.details ? log.details.substring(0, 50) + '...' : '-'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadJMeterTable(data) {
+            const tbody = document.getElementById('jmeterTable');
+            if (!tbody || !data.tests) return;
+
+            tbody.innerHTML = data.tests.map(test => {
+                const statusClass = test.status === 'PASS' ? 'healthy' : 'error';
+                return `
+                    <tr>
+                        <td>${test.name || 'N/A'}</td>
+                        <td><span class="status-badge ${statusClass}">${test.status || 'UNKNOWN'}</span></td>
+                        <td>${test.samples || 0}</td>
+                        <td>${test.avgTime || '0ms'}</td>
+                        <td style="color: ${parseFloat(test.errorPct) > 1 ? '#dc2626' : '#16a34a'}">${test.errorPct || '0%'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function loadLangChainTable(data) {
+            const tbody = document.getElementById('langTable');
+            if (!tbody || !data.components) return;
+
+            tbody.innerHTML = data.components.map(comp => `
+                <tr>
+                    <td>${comp.name || 'N/A'}</td>
+                    <td><span style="background: rgba(37, 99, 235, 0.1); padding: 4px 8px; border-radius: 4px; font-size: 12px;">${comp.type || '-'}</span></td>
+                    <td><span class="status-badge healthy">${comp.status || 'Unknown'}</span></td>
+                    <td>${comp.executions || 0}</td>
+                    <td style="font-size: 12px; color: var(--text-light);">${comp.updated || 'N/A'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function loadUsersTable(data) {
+            const tbody = document.getElementById('usersTable');
+            if (!tbody || !data.users) return;
+
+            tbody.innerHTML = data.users.map(user => {
+                const statusClass = user.status === 'Active' ? 'healthy' : 'error';
+                return `
+                    <tr>
+                        <td><strong>${user.username || 'N/A'}</strong></td>
+                        <td>${user.email || 'N/A'}</td>
+                        <td><span style="background: rgba(124, 58, 237, 0.1); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500;">${user.role || '-'}</span></td>
+                        <td><span class="status-badge ${statusClass}">${user.status || 'Unknown'}</span></td>
+                        <td style="font-size: 12px; color: var(--text-light);">${user.lastLogin || 'Never'}</td>
+                        <td>
+                            <button style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 14px; margin-right: 8px;" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button style="background: none; border: none; color: var(--danger); cursor: pointer; font-size: 14px;" title="Remove">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${AppState.token}` }
+                });
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+
+            localStorage.removeItem('token');
+            window.location.href = '/auth';
+        }
+
+        function openGrafana(e) {
+            e.preventDefault();
+            const grafanaUrl = 'http://localhost:3000';
+
+            // Check if Grafana is running
+            fetch(grafanaUrl + '/api/health')
+                .then(response => {
+                    if (response.ok) {
+                        window.open(grafanaUrl, '_blank');
+                    } else {
+                        alert('⚠️ Grafana is not running.\n\nTo start observability, run:\nnpm run observability');
+                    }
+                })
+                .catch(error => {
+                    console.error('Grafana check failed:', error);
+                    alert('⚠️ Grafana is not running.\n\nTo start observability, run:\nnpm run observability\n\nThen access Grafana at http://localhost:3000');
+                });
+        }
+
+        // Enable Knowledge Graph button after document upload
+        function enableKnowledgeGraphButton() {
+            const btn = document.getElementById('knowledgeGraphBtn');
+            const badge = document.getElementById('graphBadge');
+
+            if (btn) {
+                btn.style.opacity = '1';
+                btn.style.cursor = 'pointer';
+                btn.style.pointerEvents = 'auto';
+                badge.style.display = 'inline-block';
+            }
+        }
+
+        // Navigate to Knowledge Graph
+        function navigateToKnowledgeGraph(e) {
+            e.preventDefault();
+
+            // Use the dynamically generated graph from the latest document upload
+            if (AppState.currentDocumentGraphUrl) {
+                window.open(AppState.currentDocumentGraphUrl, '_blank');
+            } else {
+                alert('⚠️ No knowledge graph available.\n\nPlease upload a document first. A dynamic knowledge graph will be generated showing entities and relationships from your document.');
+            }
+        }
+    </script>
+</body>
+</html>

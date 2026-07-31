@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Knowledge Graph - Machine Learning Guide.txt</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        #network {
+            flex: 1;
+            background: white;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: white;
+            border-left: 1px solid #e5e7eb;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar h2 {
+            color: #1f2937;
+            font-size: 18px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 10px;
+        }
+
+        .stat {
+            background: #f0f4f8;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            color: #2563eb;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .info-panel {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .info-panel h3 {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .entity-list {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .entity-item {
+            padding: 8px;
+            margin: 4px 0;
+            background: #f9fafb;
+            border-left: 3px solid #2563eb;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .entity-item:hover {
+            background: #f0f4f8;
+            padding-left: 12px;
+        }
+
+        .entity-type {
+            font-size: 10px;
+            color: #9ca3af;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="network"></div>
+        <div class="sidebar">
+            <div class="header">
+                <h1>📊 Knowledge Graph</h1>
+                <p>Machine Learning Guide.txt</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Entities Found</div>
+                <div class="stat-value">9</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Relationships</div>
+                <div class="stat-value">7</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Communities</div>
+                <div class="stat-value">2</div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FF6B6B;"></div>
+                    <span>Person</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4ECDC4;"></div>
+                    <span>Organization</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #45B7D1;"></div>
+                    <span>Technical</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FFA07A;"></div>
+                    <span>Concept</span>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h3>Top Entities</h3>
+                <div class="entity-list">
+                    
+                        <div class="entity-item">
+                            <div>Machine Learning</div>
+                            <div class="entity-type">concept</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Artificial Intelligence</div>
+                            <div class="entity-type">concept</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Deep Learning</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Supervised Learning</div>
+                            <div class="entity-type">concept</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Unsupervised Learning</div>
+                            <div class="entity-type">concept</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Neural</div>
+                            <div class="entity-type">concept</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Backpropagation</div>
+                            <div class="entity-type">concept</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Convolutional Neural Networks</div>
+                            <div class="entity-type">concept</div>
+                        </div>
+                    
+                        <div class="entity-item">
+                            <div>Recurrent Neural Networks</div>
+                            <div class="entity-type">general</div>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        const nodesData = [{"id":"node_0","label":"Machine Learning","type":"concept","frequency":1,"color":"#FFA07A","size":30,"community":0},{"id":"node_1","label":"Artificial Intelligence","type":"concept","frequency":1,"color":"#FFA07A","size":30,"community":0},{"id":"node_2","label":"Deep Learning","type":"general","frequency":1,"color":"#B4A7D6","size":30,"community":0},{"id":"node_3","label":"Supervised Learning","type":"concept","frequency":1,"color":"#FFA07A","size":30,"community":1},{"id":"node_4","label":"Unsupervised Learning","type":"concept","frequency":1,"color":"#FFA07A","size":30,"community":1},{"id":"node_5","label":"Neural","type":"concept","frequency":1,"color":"#FFA07A","size":30,"community":0},{"id":"node_6","label":"Backpropagation","type":"concept","frequency":1,"color":"#FFA07A","size":30,"community":0},{"id":"node_7","label":"Convolutional Neural Networks","type":"concept","frequency":1,"color":"#FFA07A","size":30,"community":0},{"id":"node_8","label":"Recurrent Neural Networks","type":"general","frequency":1,"color":"#B4A7D6","size":30,"community":0}];
+        const edgesData = [{"id":"edge_0","from":"node_0","to":"node_1","label":"cooccurs"},{"id":"edge_1","from":"node_0","to":"node_5","label":"uses","weight":0.8},{"id":"edge_2","from":"node_2","to":"node_5","label":"cooccurs"},{"id":"edge_3","from":"node_3","to":"node_4","label":"cooccurs"},{"id":"edge_4","from":"node_5","to":"node_6","label":"cooccurs"},{"id":"edge_5","from":"node_5","to":"node_7","label":"cooccurs"},{"id":"edge_6","from":"node_5","to":"node_8","label":"cooccurs"}];
+
+        const nodes = new vis.DataSet(nodesData.map(n => ({
+            id: n.id,
+            label: n.label,
+            color: n.color,
+            size: n.size,
+            title: n.label + ' (' + n.type + ')'
+        })));
+
+        const edges = new vis.DataSet(edgesData.map(e => ({
+            from: e.from,
+            to: e.to,
+            label: e.label,
+            width: e.weight * 3,
+            font: { size: 10 }
+        })));
+
+        const container = document.getElementById('network');
+        const data = { nodes: nodes, edges: edges };
+        const options = {
+            physics: {
+                enabled: true,
+                forceAtlas2Based: {
+                    gravitationalConstant: -60,
+                    centralGravity: 0.005,
+                    springLength: 120,
+                    springConstant: 0.08,
+                    damping: 0.4,
+                    avoidOverlap: 0.8
+                },
+                stabilization: { iterations: 200, fit: true }
+            },
+            interaction: {
+                hover: true,
+                tooltipDelay: 100,
+                hideEdgesOnDrag: true
+            },
+            nodes: { shape: 'dot', borderWidth: 2 },
+            edges: { smooth: { type: 'continuous', roundness: 0.2 }, selectionWidth: 3 }
+        };
+
+        const network = new vis.Network(container, data, options);
+        network.once('stabilizationIterationsDone', () => {
+            network.setOptions({ physics: { enabled: false } });
+        });
+    </script>
+</body>
+</html>
